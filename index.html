@@ -1,0 +1,246 @@
+  <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm Phiếu Bầu Cử</title>
+    <meta name="description" content="Ứng dụng kiểm phiếu bầu cử đại biểu Quốc hội, HĐND tỉnh, HĐND cấp xã">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ==================== INTRO SPLASH SCREEN ==================== -->
+    <div id="intro-screen">
+        <div class="intro-particles" id="introParticles"></div>
+        <div class="intro-content">
+            <div class="intro-emblem">
+                <div class="intro-star">★</div>
+                <div class="intro-rings">
+                    <div class="intro-ring ring-1"></div>
+                    <div class="intro-ring ring-2"></div>
+                    <div class="intro-ring ring-3"></div>
+                </div>
+            </div>
+            <h1 class="intro-title">KIỂM PHIẾU BẦU CỬ</h1>
+            <p class="intro-subtitle">Xã Triệu Lộc</p>
+            <div class="intro-divider"></div>
+            <p class="intro-meta">Đại biểu Quốc hội · HĐND Tỉnh · HĐND cấp Xã</p>
+            <p class="intro-credit">0988442977</p>
+            <div class="intro-progress-container">
+                <div class="intro-progress-bar" id="introProgressBar"></div>
+            </div>
+            <button class="intro-skip" id="introSkipBtn" onclick="skipIntro()">Bỏ qua ▸</button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP (ẩn ban đầu) ==================== -->
+    <div id="main-app" style="display: none;">
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-emblem">★</div>
+        <h1>KIỂM PHIẾU BẦU CỬ XÃ TRIỆU LỘC</h1>
+        <p class="header-subtitle">Đại biểu Quốc hội · Đại biểu HĐND Tỉnh · Đại biểu HĐND cấp Xã</p>
+        <p class="header-subtitle">0988 442 977 </p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="setup" onclick="switchTab('setup')">
+            <span class="tab-icon">⚙️</span>
+            <span>Thiết lập</span>
+        </button>
+        <button class="tab-btn" data-tab="ballot" onclick="switchTab('ballot')">
+            <span class="tab-icon">🗳️</span>
+            <span>Nhập phiếu</span>
+        </button>
+        <button class="tab-btn" data-tab="results" onclick="switchTab('results')">
+            <span class="tab-icon">📊</span>
+            <span>Kết quả</span>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ==================== TAB 1: THIẾT LẬP ==================== -->
+        <section id="tab-setup" class="tab-content active">
+            <div class="card">
+                <h2 class="card-title">🏛️ Thông tin đơn vị bầu cử</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tenDonVi">Tên đơn vị bầu cử</label>
+                        <input type="text" id="tenDonVi" placeholder="VD: Khu vực bỏ phiếu số 1, Phường ABC">
+                    </div>
+                    <div class="form-group">
+                        <label for="ngayBauCu">Ngày bầu cử</label>
+                        <input type="date" id="ngayBauCu">
+                    </div>
+                    <div class="form-group">
+                        <label for="tongCuTri">Tổng số cử tri trong danh sách</label>
+                        <input type="number" id="tongCuTri" placeholder="VD: 500" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="tongPhieuPhat">Tổng số phiếu phát ra</label>
+                        <input type="number" id="tongPhieuPhat" placeholder="VD: 480" min="1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ứng viên từng cấp -->
+            <div class="election-levels">
+                <!-- Quốc hội -->
+                <div class="card candidate-card">
+                    <h2 class="card-title title-qh">🇻🇳 Đại biểu Quốc hội</h2>
+                    <div class="form-group">
+                        <label for="soBauQH">Số đại biểu được bầu</label>
+                        <input type="number" id="soBauQH" placeholder="VD: 3" min="1" value="">
+                    </div>
+                    <div class="candidate-list" id="candidatesQH">
+                        <!-- Candidates added dynamically -->
+                    </div>
+                    <button class="btn btn-add" onclick="addCandidate('QH')">+ Thêm ứng cử viên</button>
+                </div>
+
+                <!-- HĐND Tỉnh -->
+                <div class="card candidate-card">
+                    <h2 class="card-title title-hdnd-tinh">🏢 Đại biểu HĐND Tỉnh</h2>
+                    <div class="form-group">
+                        <label for="soBauHDNDTinh">Số đại biểu được bầu</label>
+                        <input type="number" id="soBauHDNDTinh" placeholder="VD: 5" min="1" value="">
+                    </div>
+                    <div class="candidate-list" id="candidatesHDNDTinh">
+                        <!-- Candidates added dynamically -->
+                    </div>
+                    <button class="btn btn-add" onclick="addCandidate('HDNDTinh')">+ Thêm ứng cử viên</button>
+                </div>
+
+                <!-- HĐND Xã -->
+                <div class="card candidate-card">
+                    <h2 class="card-title title-hdnd-xa">🏘️ Đại biểu HĐND cấp Xã</h2>
+                    <div class="form-group">
+                        <label for="soBauHDNDXa">Số đại biểu được bầu</label>
+                        <input type="number" id="soBauHDNDXa" placeholder="VD: 7" min="1" value="">
+                    </div>
+                    <div class="candidate-list" id="candidatesHDNDXa">
+                        <!-- Candidates added dynamically -->
+                    </div>
+                    <button class="btn btn-add" onclick="addCandidate('HDNDXa')">+ Thêm ứng cử viên</button>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn btn-primary btn-lg" onclick="saveSetup()">💾 Lưu thiết lập & Bắt đầu kiểm phiếu</button>
+                <button class="btn btn-danger btn-lg" onclick="resetAll()">🗑️ Xóa toàn bộ dữ liệu</button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: NHẬP PHIẾU ==================== -->
+        <section id="tab-ballot" class="tab-content">
+            <div class="ballot-header">
+                <div class="ballot-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalBallots">0</span>
+                        <span class="stat-label">Tổng phiếu đã nhập</span>
+                    </div>
+                    <div class="stat-card stat-valid">
+                        <span class="stat-number" id="validBallots">0</span>
+                        <span class="stat-label">Phiếu hợp lệ</span>
+                    </div>
+                    <div class="stat-card stat-invalid">
+                        <span class="stat-number" id="invalidBallots">0</span>
+                        <span class="stat-label">Phiếu không hợp lệ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chọn cấp bầu cử để nhập phiếu -->
+            <div class="card">
+                <h2 class="card-title">🗳️ Nhập phiếu bầu</h2>
+                <div class="level-selector">
+                    <button class="level-btn active" data-level="QH" onclick="selectLevel('QH')">Quốc hội</button>
+                    <button class="level-btn" data-level="HDNDTinh" onclick="selectLevel('HDNDTinh')">HĐND Tỉnh</button>
+                    <button class="level-btn" data-level="HDNDXa" onclick="selectLevel('HDNDXa')">HĐND Xã</button>
+                </div>
+
+                <div class="ballot-info" id="ballotInfo">
+                    <!-- Shown after selecting level -->
+                </div>
+
+                <div class="ballot-candidates" id="ballotCandidates">
+                    <!-- Candidate checkboxes appear here -->
+                </div>
+
+                <div class="ballot-actions">
+                    <label class="invalid-check">
+                        <input type="checkbox" id="markInvalid" onchange="toggleInvalid()">
+                        <span>Đánh dấu phiếu <strong>KHÔNG HỢP LỆ</strong></span>
+                    </label>
+                    <div class="ballot-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="saveBallot()" id="btnSaveBallot">✅ Lưu phiếu</button>
+                        <button class="btn btn-secondary" onclick="clearBallot()">🔄 Xóa chọn</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lịch sử phiếu đã nhập -->
+            <div class="card">
+                <h2 class="card-title">📋 Lịch sử phiếu đã nhập</h2>
+                <div class="history-filter">
+                    <button class="filter-btn active" data-filter="all" onclick="filterHistory('all')">Tất cả</button>
+                    <button class="filter-btn" data-filter="QH" onclick="filterHistory('QH')">Quốc hội</button>
+                    <button class="filter-btn" data-filter="HDNDTinh" onclick="filterHistory('HDNDTinh')">HĐND Tỉnh</button>
+                    <button class="filter-btn" data-filter="HDNDXa" onclick="filterHistory('HDNDXa')">HĐND Xã</button>
+                </div>
+                <div class="ballot-history" id="ballotHistory">
+                    <p class="empty-state">Chưa có phiếu nào được nhập.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: KẾT QUẢ ==================== -->
+        <section id="tab-results" class="tab-content">
+            <div class="results-header">
+                <h2>📊 Tổng hợp kết quả kiểm phiếu</h2>
+                <div class="results-actions">
+                    <button class="btn btn-primary" onclick="generateResults()">🔄 Cập nhật kết quả</button>
+                    <button class="btn btn-secondary" onclick="printResults()">🖨️ In biên bản</button>
+                </div>
+            </div>
+
+            <!-- Thông tin chung -->
+            <div class="card" id="resultsSummary">
+                <!-- Summary info -->
+            </div>
+
+            <!-- Kết quả từng cấp -->
+            <div id="resultsQH" class="results-level"></div>
+            <div id="resultsHDNDTinh" class="results-level"></div>
+            <div id="resultsHDNDXa" class="results-level"></div>
+        </section>
+    </main>
+
+    <!-- Toast notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal confirm -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h3 id="modalTitle">Xác nhận</h3>
+            <p id="modalMessage"></p>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="modalConfirm">Xác nhận</button>
+                <button class="btn btn-secondary" onclick="closeModal()">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>Ứng dụng Kiểm Phiếu Bầu Cử &copy; 2026</p>
+    </footer>
+
+    </div><!-- /main-app -->
+
+    <script src="app.js"></script>
+</body>
+</html>
